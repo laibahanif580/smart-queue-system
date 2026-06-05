@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =======================
+   ROOT COLORS
+======================= */
+:root {
+  --primary: #cdb4db;
+  --primary-dark: #9d6ab8;
+  --primary-light: #e8d5f2;
+  --text-dark: #24122e;
+  --bg: #f6f2f8;
+  --glow: rgba(157, 106, 184, 0.35);
+}
+
+/* =======================
+   BASE STYLES
+======================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
+
+/* =======================
+   SCROLLBAR
+======================= */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f2e8f8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+/* =======================
+   BACKGROUNDS
+======================= */
+.glass {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(205, 180, 219, 0.2);
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #f9f5fc 0%, #ede0f5 50%, #e0c8f0 100%);
+}
+
+.mesh-bg {
+  background-color: #faf8fc;
+  background-image:
+    radial-gradient(at 20% 20%, rgba(205,180,219,0.3) 0px, transparent 50%),
+    radial-gradient(at 80% 80%, rgba(157,106,184,0.2) 0px, transparent 50%),
+    radial-gradient(at 50% 10%, rgba(232,213,242,0.4) 0px, transparent 50%);
+}
+
+/* =======================
+   TICKET GRADIENT
+======================= */
+.ticket-gradient {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+/* =======================
+   BUTTONS (UPGRADED)
+======================= */
+
+/* PRIMARY BUTTON */
+.btn-primary {
+  @apply text-white font-medium px-6 py-3 rounded-xl transition-all duration-200;
+
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  box-shadow: 0 8px 20px var(--glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 35px var(--glow);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* SECONDARY BUTTON */
+.btn-secondary {
+  @apply font-medium px-6 py-3 rounded-xl transition-all duration-200;
+
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(236, 206, 253, 0.4);
+  backdrop-filter: blur(10px);
+  color: #5b2c6f;
+}
+
+.btn-secondary:hover {
+  background: rgba(205, 180, 219, 0.15);
+  border-color: var(--primary);
+}
+
+/* DANGER BUTTON */
+.btn-danger {
+  @apply font-medium px-4 py-2 rounded-lg transition-all duration-200;
+
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #dc2626;
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* =======================
+   INPUT FIELD
+======================= */
+.input-field {
+  @apply w-full px-4 py-3 rounded-xl transition-all duration-200;
+
+  border: 1px solid rgba(205, 180, 219, 0.4);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text-dark);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(205, 180, 219, 0.25);
+}
+
+/* =======================
+   CARD
+======================= */
+.card {
+  @apply rounded-2xl p-6;
+
+  background: rgba(255, 255, 255, 0.605);
+  border: 1px solid rgba(205, 180, 219, 0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* =======================
+   BADGES
+======================= */
+.badge {
+  @apply inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full;
+}
+
+.badge-active {
+  @apply bg-emerald-50 text-emerald-600 border border-emerald-100;
+}
+
+.badge-waiting {
+  @apply bg-amber-50 text-amber-600 border border-amber-100;
+}
+
+.badge-called {
+  @apply bg-blue-50 text-blue-600 border border-blue-100;
+}
+
+/* =======================
+   TEXT GRADIENT
+======================= */
+.text-gradient {
+  background: linear-gradient(135deg, #7d4f96, #e0b4f9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* =======================
+   UTILITIES
+======================= */
+.shadow-soft {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
